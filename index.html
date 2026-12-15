@@ -856,9 +856,16 @@ nav.tabbar .tab.active svg{transform:translateY(-1px);}
 .fab-item span{font-size:13.5px; font-weight:800; letter-spacing:-.01em; color:var(--text); white-space:nowrap; line-height:1;}
 
 /* Actions de formulaire : collantes en bas d'écran, elles se posent naturellement à leur place en scrollant */
-#mainContent [data-float-actions]{position:sticky; bottom:var(--stick-bottom, 92px); z-index:6; isolation:isolate;}
+#mainContent [data-float-actions]{
+  position:sticky; bottom:var(--stick-bottom, 100px); z-index:6; isolation:isolate;
+  width:calc(100% - var(--stick, 0) * 40px); margin-left:auto; margin-right:auto;
+}
+#mainContent [data-float-actions] .btn, #mainContent button[data-float-actions]{
+  padding-top:calc(15px - var(--stick, 0) * 4px); padding-bottom:calc(15px - var(--stick, 0) * 4px);
+  font-size:calc(15.5px - var(--stick, 0) * 1.5px);
+}
 #mainContent [data-float-actions]::before{
-  content:""; position:absolute; inset:-7px -12px; z-index:-1; pointer-events:none; border-radius:999px;
+  content:""; position:absolute; inset:-6px -9px; z-index:-1; pointer-events:none; border-radius:999px;
   background:var(--glass-bg); border:1px solid var(--glass-border); box-shadow:var(--glass-shadow);
   backdrop-filter:blur(26px) saturate(165%); -webkit-backdrop-filter:blur(26px) saturate(165%);
   opacity:var(--stick, 0); transition:opacity .22s ease;
@@ -1063,7 +1070,7 @@ nav.tabbar .tab.active svg{transform:translateY(-1px);}
 <script>
 /* ============ CONFIG ============ */
 const APP_NAME = "Sport";
-const APP_VERSION = "3.0.6";
+const APP_VERSION = "3.0.7";
 const APP_VERSION_NAME = "Flat Update";
 
 const MACHINES = [
@@ -1137,6 +1144,10 @@ const SWIM_POOLS = [
 ];
 
 const CHANGELOG = [
+  {version:"3.0.7", date:"2026-12-15", items:[
+    "Boutons collés en bas d'écran plus discrets : plus étroits, moins hauts et un peu plus éloignés du menu ; ils reprennent leur taille normale en se posant à leur place",
+    "Salle : un peu plus d'espace au-dessus des boutons Annuler / Terminer",
+  ]},
   {version:"3.0.6", date:"2026-12-15", items:[
     "Boutons de formulaire repensés : Annuler devient une pastille douce (plus de lien souligné), identique en haut comme en bas",
     "La barre flottante est remplacée par un bloc collant : les vrais boutons Annuler / Terminer restent en bas de l'écran au-dessus du menu quand le formulaire est long, puis glissent naturellement à leur place en scrollant, leur fond en verre s'estompant au fur et à mesure. Plus de doublon ni de saut",
@@ -2194,7 +2205,7 @@ function stickyUpdate(){
   const root = document.documentElement;
   const row = stickRow;
   if(!row || !row.isConnected){ root.style.setProperty("--bar-lift", "0px"); return; }
-  const line = navTopY() - 10;
+  const line = navTopY() - 20;
   root.style.setProperty("--stick-bottom", Math.round(window.innerHeight - line) + "px");
   const card = row.closest(".card") || row.parentElement;
   const cr = card.getBoundingClientRect();
@@ -2202,7 +2213,7 @@ function stickyUpdate(){
   const naturalBottom = cr.bottom - (parseFloat(ccs.paddingBottom)||0) - (parseFloat(rcs.marginBottom)||0);
   const p = Math.max(0, Math.min(1, (naturalBottom - line) / 70));
   row.style.setProperty("--stick", p.toFixed(3));
-  root.style.setProperty("--bar-lift", Math.round(p * (row.offsetHeight + 20)) + "px");
+  root.style.setProperty("--bar-lift", Math.round(p * (row.offsetHeight + 32)) + "px");
 }
 function scheduleSticky(){ if(!stickRAF) stickRAF = requestAnimationFrame(stickyUpdate); }
 function stickyLoop(){
@@ -2884,11 +2895,11 @@ function renderGymForm(){
     </div>
     ${!isDraft ? `<div class="field" style="margin-top:12px;"><label class="field-label">Ressenti (optionnel)</label><div id="gymFeel">${feelPickerHtml(session.ressenti)}</div></div>` : ""}
     ${isDraft ? `
-    <div class="btn-row-3070" data-float-actions style="margin-top:8px;">
+    <div class="btn-row-3070" data-float-actions style="margin-top:20px;">
       <button class="btn btn-cancel" id="discardGym">Annuler</button>
       <button class="btn btn-primary" id="finishGym">Terminer ✓</button>
     </div>` : `
-    <button class="btn btn-primary" id="closeEditGym" data-float-actions style="margin-top:8px;">Fermer</button>
+    <button class="btn btn-primary" id="closeEditGym" data-float-actions style="margin-top:18px;">Fermer</button>
     `}
   </div>`;
 }
