@@ -45,7 +45,7 @@
   --safe-b:env(safe-area-inset-bottom, 0px);
   --sec:var(--blue); --sec-ink:#ffffff;
   /* aplats : couleurs franches, identiques en clair et sombre */
-  --a-blue:#0086ff; --a-coral:#f3a094; --a-green:#9bd5b0; --a-lilac:#c3b7ef; --a-yellow:#f2d27e; --a-orange:#f1b583;
+  --a-blue:#0086ff; --a-coral:#f3a094; --a-green:#9bd5b0; --a-lilac:#c3b7ef; --a-yellow:#f2d27e; --a-orange:#f1b583; --a-pink:#f0b2d5; --a-pink-deep:#e58abd;
   --a-ink:#14120f;
 }
 @property --sec{syntax:'<color>'; inherits:true; initial-value:#0086ff;}
@@ -138,7 +138,7 @@
 #app[data-sec="run"]{--sec:var(--a-coral); --sec-ink:var(--a-ink);}
 #app[data-sec="velo"]{--sec:var(--a-green); --sec-ink:var(--a-ink);}
 #app[data-sec="swim"]{--sec:var(--a-lilac); --sec-ink:var(--a-ink);}
-#app[data-sec="routine"]{--sec:var(--a-yellow); --sec-ink:var(--a-ink);}
+#app[data-sec="routine"]{--sec:var(--a-pink); --sec-ink:var(--a-ink);}
 #app[data-sec="stats"]{--sec:var(--a-orange); --sec-ink:var(--a-ink);}
 #app[data-sec="settings"], #app[data-sec="changelog"]{--sec:var(--bg-card); --sec-ink:var(--text);}
 .theme-switching, .theme-switching *{
@@ -283,7 +283,7 @@ main{padding:20px;}
 .tile.t-gym .tile-ico{background:rgba(255,255,255,.22);}
 .tile.t-run{background:var(--a-coral); border-radius:26px 46px 26px 26px;}
 .tile.t-swim{background:var(--a-lilac); border-radius:26px 26px 46px 26px;}
-.tile.t-prog{background:var(--a-yellow); grid-column:1/-1; min-height:100px; border-radius:26px 26px 46px 46px; flex-direction:row; align-items:flex-end; justify-content:flex-start; gap:12px; padding-right:62px;}
+.tile.t-prog{background:var(--a-pink); grid-column:1/-1; min-height:100px; border-radius:26px 26px 46px 46px; flex-direction:row; align-items:flex-end; justify-content:flex-start; gap:12px; padding-right:62px;}
 .tile.t-prog small{padding-bottom:5px; font-size:13.5px;}
 
 .card{
@@ -931,7 +931,7 @@ nav.tabbar .tab.active svg{transform:translateY(-1px);}
 .atile.a-run{background:var(--a-coral);}
 .atile.a-velo{background:var(--a-green);}
 .atile.a-swim{background:var(--a-lilac);}
-.atile.a-prog{background:var(--a-yellow);}
+.atile.a-routine{background:var(--a-pink);}
 
 .bars{display:flex; align-items:flex-end; gap:5px; height:150px;}
 .bar-col{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; cursor:default; background:none; border:0; padding:0; font-family:var(--ui); color:var(--text);}
@@ -1053,8 +1053,8 @@ nav.tabbar .tab.active svg{transform:translateY(-1px);}
 ::-webkit-scrollbar{display:none;}
 
 /* ---- routine quotidienne ---- */
-.rt-card{background:var(--a-yellow); color:var(--a-ink); border-radius:26px 40px 26px 26px; padding:18px 18px 16px; margin-bottom:14px; transition:background-color .45s ease;}
-.rt-card.full{background:var(--a-green);}
+.rt-card{background:var(--a-pink); color:var(--a-ink); border-radius:26px 40px 26px 26px; padding:18px 18px 16px; margin-bottom:14px; transition:background-color .45s ease;}
+.rt-card.full{background:var(--a-pink-deep);}
 .rt-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
 .rt-head h2{margin:0; font-family:var(--display); font-size:21px; font-weight:800; letter-spacing:-.03em;}
 .rt-count{font-size:13px; font-weight:800; opacity:.75; white-space:nowrap;}
@@ -1085,13 +1085,13 @@ nav.tabbar .tab.active svg{transform:translateY(-1px);}
 .rt-d{aspect-ratio:1; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; background:var(--bg-input);}
 .rt-d.blank{background:none;}
 .rt-d.future{opacity:.4;}
-.rt-d.full{background:var(--a-green); color:var(--a-ink);}
-.rt-d.part{background:var(--a-yellow); color:var(--a-ink);}
+.rt-d.full{background:var(--a-pink-deep); color:var(--a-ink);}
+.rt-d.part{background:color-mix(in srgb, var(--a-pink) 45%, var(--bg-input));}
 .rt-d.today{outline:2.5px solid var(--ink); outline-offset:1px;}
 .rt-legend{margin:12px 0 0;}
 .rt-legend i{display:inline-block; width:10px; height:10px; border-radius:4px; margin:0 5px 0 0;}
-.rt-legend i.full{background:var(--a-green);}
-.rt-legend i.part{background:var(--a-yellow); margin-left:12px;}
+.rt-legend i.full{background:var(--a-pink-deep);}
+.rt-legend i.part{background:color-mix(in srgb, var(--a-pink) 45%, var(--bg-input)); margin-left:12px;}
 .rt-total{display:flex; justify-content:space-between; align-items:center; padding:9px 0; font-weight:800;}
 .rt-total small{display:block; font-size:11.5px; font-weight:700; color:var(--text-dim);}
 .rt-total b{font-family:var(--display); font-size:24px; letter-spacing:-.03em;}
@@ -1119,7 +1119,7 @@ nav.tabbar .tab.active svg{transform:translateY(-1px);}
 <script>
 /* ============ CONFIG ============ */
 const APP_NAME = "Sport";
-const APP_VERSION = "3.1.0";
+const APP_VERSION = "3.1.2";
 const APP_VERSION_NAME = "Routine";
 
 const MACHINES = [
@@ -1193,6 +1193,13 @@ const SWIM_POOLS = [
 ];
 
 const CHANGELOG = [
+  {version:"3.1.2", date:"2026-12-27", items:[
+    "Icône Routine : lever de soleil sans la flèche",
+  ]},
+  {version:"3.1.1", date:"2026-12-27", items:[
+    "Routine : nouvelle icône (lever de soleil) et couleur rose, pour ne plus la confondre avec le vélo",
+    "Statistiques : la tuile Routine remplace la tuile Programmes (jours faits, journées complètes, tours)",
+  ]},
   {version:"3.1.0", date:"2026-12-27", items:[
     "Nouvelle Routine quotidienne : 3 tours de 15 abdos, 15 russian twists et 15 pompes, avec chrono de pause de 30 s. À cocher depuis l'accueil ou depuis son onglet",
     "Suivi à part : série en cours, record, calendrier et totaux par exercice. La routine ne compte jamais comme une séance dans les statistiques",
@@ -1772,7 +1779,7 @@ applyTheme(false);
 
 /* ============ ICONS ============ */
 const ICONS = {
-  routine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+  routine: '<svg viewBox="0 2.5 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v3"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
   dumbbell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg>',
   run: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M12.8 19.4A2 2 0 1 0 14 16H2"/></svg>',
@@ -4032,6 +4039,9 @@ function collectPeriod(r){
   const progs = [];
   Object.entries(state.progress).forEach(([id,p])=>{ (p.history||[]).forEach(d=>{ if(d && inR(d)) progs.push({date:d, id}); }); });
   const sum = (list, f)=> list.reduce((a,x)=>a+(parseFloat(f(x))||0), 0);
+  /* routine : affichée à part, jamais comptée dans les séances ni les jours actifs */
+  const rtDays = Object.keys(state.routine.log).filter(inR);
+  const routine = {days:rtDays.length, full:rtDays.filter(routineFull).length, rounds:rtDays.reduce((a,d)=>a+state.routine.log[d].done,0)};
   const kmPied = sum(pied,x=>x.distance), kmVelo = sum(velo,x=>x.distance), swimM = sum(swims,x=>x.distance);
   const tonnage = gym.reduce((a,s)=>a+sessionTonnage(s), 0);
   const cardioMin = sum(runsAll,x=>x.duree) + sum(swims,x=>x.duree);
@@ -4048,7 +4058,7 @@ function collectPeriod(r){
   const veloMin = sum(velo.filter(x=>parseFloat(x.distance)>0 && parseFloat(x.duree)>0), x=>x.duree);
   const swimDist = sum(swims.filter(x=>swimPace(x)!==null), x=>x.distance);
   const swimMin = sum(swims.filter(x=>swimPace(x)!==null), x=>x.duree);
-  return {gym, pied, velo, swims, progs, runsAll, kmPied, kmVelo, swimM, tonnage, cardioMin, days, total, gymSessions, nDays:days.size,
+  return {routine, gym, pied, velo, swims, progs, runsAll, kmPied, kmVelo, swimM, tonnage, cardioMin, days, total, gymSessions, nDays:days.size,
     avgPace: paceDist>0 ? paceMin/paceDist : null,
     avgSpeed: veloMin>0 ? veloDist/(veloMin/60) : null,
     avgSwim: swimDist>0 ? swimMin*100/swimDist : null};
@@ -4342,18 +4352,11 @@ function statsActivityTiles(r, data, prevData, everUsed){
       sub: `${data.swims.length} ${plural(data.swims.length,"séance")}${data.avgSwim?" · "+pace100Str(data.avgSwim):""}`,
       delta: cmp(data.swimM, prevData?prevData.swimM:0, n=>fmtSwimTotal(n))});
   }
-  if(everUsed.program){
-    const byProg = {};
-    data.progs.forEach(p=>{ byProg[p.id] = (byProg[p.id]||0)+1; });
-    const topP = Object.entries(byProg).sort((a,b)=>b[1]-a[1])[0];
-    let sub = plural(data.progs.length,"programme terminé","programmes terminés");
-    if(topP){
-      const live = state.programsList.find(p=>p.id===topP[0]);
-      const title = live ? live.title : (state.progress[topP[0]] && state.progress[topP[0]].title) || "Programme supprimé";
-      sub += ` · ${title} (${topP[1]}×)`;
-    }
-    tiles.push({cls:"a-prog", ico:ICONS.list, name:"Programmes", val:String(data.progs.length), sub,
-      delta: cmp(data.progs.length, prevData?prevData.progs.length:0)});
+  {
+    const rt = data.routine;
+    tiles.push({cls:"a-routine", ico:ICONS.routine, name:"Routine", val:String(rt.days)+" j",
+      sub: `${rt.full} ${plural(rt.full,"journée complète","journées complètes")} · ${rt.rounds} ${plural(rt.rounds,"tour")}`,
+      delta: cmp(rt.days, prevData?prevData.routine.days:0)});
   }
   const odd = tiles.length % 2 === 1;
   return `<div class="abento">${tiles.map((t,i)=>`
